@@ -52,9 +52,14 @@
 
 
             {{-- Shops --}}
-            <a href="#"
-                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-                <i data-lucide="store" class="h-5 w-5 shrink-0 text-slate-400 group-hover:text-slate-600"></i>
+            <a href="{{ route('admin.shops.index') }}"
+                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition
+        {{ request()->routeIs('admin.shops.*')
+            ? 'bg-blue-50 text-blue-700'
+            : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                <i data-lucide="store"
+                    class="h-5 w-5 shrink-0
+            {{ request()->routeIs('admin.shops.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600' }}"></i>
 
                 <span class="sidebar-label">
                     Shops
@@ -63,9 +68,14 @@
 
 
             {{-- Subscriptions --}}
-            <a href="#"
-                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-                <i data-lucide="credit-card" class="h-5 w-5 shrink-0 text-slate-400 group-hover:text-slate-600"></i>
+            <a href="{{ route('admin.subscriptions.index') }}"
+                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition
+        {{ request()->routeIs('admin.subscriptions.*')
+            ? 'bg-blue-50 text-blue-700'
+            : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                <i data-lucide="credit-card"
+                    class="h-5 w-5 shrink-0
+            {{ request()->routeIs('admin.subscriptions.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600' }}"></i>
 
                 <span class="sidebar-label">
                     Subscriptions
@@ -74,9 +84,14 @@
 
 
             {{-- Revenue --}}
-            <a href="#"
-                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-                <i data-lucide="indian-rupee" class="h-5 w-5 shrink-0 text-slate-400 group-hover:text-slate-600"></i>
+            <a href="{{ route('admin.revenue.index') }}"
+                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition
+        {{ request()->routeIs('admin.revenue.*')
+            ? 'bg-blue-50 text-blue-700'
+            : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                <i data-lucide="trending-up"
+                    class="h-5 w-5 shrink-0
+            {{ request()->routeIs('admin.revenue.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600' }}"></i>
 
                 <span class="sidebar-label">
                     Revenue
@@ -94,9 +109,14 @@
         <div class="space-y-1">
 
             {{-- Activity Logs --}}
-            <a href="#"
-                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-                <i data-lucide="activity" class="h-5 w-5 shrink-0 text-slate-400 group-hover:text-slate-600"></i>
+            <a href="{{ route('admin.activity-logs.index') }}"
+                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition
+        {{ request()->routeIs('admin.activity-logs.*')
+            ? 'bg-blue-50 text-blue-700'
+            : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                <i data-lucide="history"
+                    class="h-5 w-5 shrink-0
+            {{ request()->routeIs('admin.activity-logs.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600' }}"></i>
 
                 <span class="sidebar-label">
                     Activity Logs

@@ -16,6 +16,7 @@ class AdminActivityLog extends Model
         'description',
         'ip_address',
         'user_agent',
+        'metadata',
     ];
 
     public function adminUser()
