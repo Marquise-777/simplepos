@@ -125,9 +125,14 @@
 
 
             {{-- Admin Users --}}
-            <a href="#"
-                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-                <i data-lucide="shield" class="h-5 w-5 shrink-0 text-slate-400 group-hover:text-slate-600"></i>
+            <a href="{{ route('admin.administrators.index') }}"
+                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition
+        {{ request()->routeIs('admin.administrators.*')
+            ? 'bg-blue-50 text-blue-700'
+            : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                <i data-lucide="shield-check"
+                    class="h-5 w-5 shrink-0
+            {{ request()->routeIs('admin.administrators.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600' }}"></i>
 
                 <span class="sidebar-label">
                     Administrators

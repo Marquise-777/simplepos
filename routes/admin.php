@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ActivityLogController;
+use App\Http\Controllers\Admin\AdministratorController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -54,5 +55,20 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/activity-logs', [ActivityLogController::class, 'index'])
             ->name('activity-logs.index');
+
+        Route::get('/administrators', [AdministratorController::class, 'index'])
+            ->name('administrators.index');
+
+        Route::get('/administrators/create', [AdministratorController::class, 'create'])
+            ->name('administrators.create');
+
+        Route::post('/administrators', [AdministratorController::class, 'store'])
+            ->name('administrators.store');
+
+        Route::post('/administrators/{administrator}/activate', [AdministratorController::class, 'activate'])
+            ->name('administrators.activate');
+
+        Route::post('/administrators/{administrator}/deactivate', [AdministratorController::class, 'deactivate'])
+            ->name('administrators.deactivate');
     });
 });
