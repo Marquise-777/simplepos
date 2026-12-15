@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use Database\Factories\SubscriptionFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Subscription extends Model
 {
+    /** @use HasFactory<SubscriptionFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'shop_id',
         'plan_name',
@@ -25,10 +30,10 @@ class Subscription extends Model
     protected function casts(): array
     {
         return [
-            'amount'     => 'decimal:2',
-            'starts_at'  => 'date',
+            'amount' => 'decimal:2',
+            'starts_at' => 'date',
             'expires_at' => 'date',
-            'paid_at'    => 'datetime',
+            'paid_at' => 'datetime',
         ];
     }
 

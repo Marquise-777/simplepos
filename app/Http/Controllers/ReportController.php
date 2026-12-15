@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PaymentPlan;
 use App\Models\Sale;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
-use App\Models\PaymentPlan;
 
 class ReportController extends Controller
 {
@@ -172,6 +173,7 @@ class ReportController extends Controller
             'year'
         ));
     }
+
     public function credit(Request $request)
     {
         $user = Auth::user();
@@ -186,11 +188,10 @@ class ReportController extends Controller
 
         $query = PaymentPlan::with([
             'sale.customer',
-            'sale.payments',
             'installments',
         ])->whereHas('sale', function ($query) use ($user) {
             $query->where('shop_id', $user->shop_id);
-        });
+        })->where('status', '!=', 'cancelled');
 
         // Date filter based on sale date
         if ($request->filled('date_from')) {
@@ -219,20 +220,16 @@ class ReportController extends Controller
 
             $total = (float) $plan->total_payable;
 
-            $paid = (float) $plan->sale->payments->sum('amount');
+            $paid = $plan->paidAmount();
 
-            $outstanding = max(0, $total - $paid);
+            $outstanding = $plan->outstandingAmount();
 
             $dueToday = $plan->installments->sum(function ($installment) {
                 if (
                     $installment->due_date->isToday() &&
                     in_array($installment->status, ['pending', 'partial'])
                 ) {
-                    return max(
-                        0,
-                        (float) $installment->amount -
-                            (float) $installment->paid_amount
-                    );
+                    return $installment->remainingAmount();
                 }
 
                 return 0;
@@ -244,11 +241,7 @@ class ReportController extends Controller
                     ! $installment->due_date->isToday() &&
                     in_array($installment->status, ['pending', 'partial', 'overdue'])
                 ) {
-                    return max(
-                        0,
-                        (float) $installment->amount -
-                            (float) $installment->paid_amount
-                    );
+                    return $installment->remainingAmount();
                 }
 
                 return 0;
@@ -318,7 +311,7 @@ class ReportController extends Controller
 
         $currentPage = (int) $request->get('page', 1);
 
-        $paginatedRows = new \Illuminate\Pagination\LengthAwarePaginator(
+        $paginatedRows = new LengthAwarePaginator(
             $rows->forPage($currentPage, $perPage),
             $rows->count(),
             $perPage,

@@ -44,15 +44,15 @@
                 class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-slate-600 outline-none focus:border-blue-500">
                 <option value="">All Plans</option>
 
-                <option value="basic" @selected(request('plan') === 'basic')}>
+                <option value="basic" @selected(request('plan') === 'basic')>
                     Basic
                 </option>
 
-                <option value="standard" @selected(request('plan') === 'standard')}>
+                <option value="standard" @selected(request('plan') === 'standard')>
                     Standard
                 </option>
 
-                <option value="premium" @selected(request('plan') === 'premium')}>
+                <option value="premium" @selected(request('plan') === 'premium')>
                     Premium
                 </option>
             </select>
@@ -153,7 +153,7 @@
                             <td class="px-6 py-4">
 
                                 <span class="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
-                                    {{ ucfirst($subscription->plan) }}
+                                    {{ ucfirst($subscription->plan_name) }}
                                 </span>
 
                             </td>

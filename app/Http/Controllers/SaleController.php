@@ -2,16 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\Customer;
 use App\Models\InvoiceSequence;
 use App\Models\PaymentPlan;
 use App\Models\Sale;
-use App\Models\SaleItem;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use App\Models\Setting;
-use App\Models\ActivityLog;
+use Illuminate\Validation\ValidationException;
 
 class SaleController extends Controller
 {
@@ -117,14 +117,13 @@ class SaleController extends Controller
             if (! $customerExists) {
                 return redirect()->back()
                     ->withErrors([
-                        'customer_id' => 'Invalid customer selected.'
+                        'customer_id' => 'Invalid customer selected.',
                     ])
                     ->withInput();
             }
         }
 
         $sale = DB::transaction(function () use ($validated, $user, $shop) {
-
 
             $sequence = InvoiceSequence::firstOrCreate(
                 [
@@ -148,7 +147,7 @@ class SaleController extends Controller
 
             $prefix = strtoupper(trim($settings->invoice_prefix ?: 'INV'));
 
-            $invoiceNumber = $prefix . '-' . now()->format('Ymd') . '-' .
+            $invoiceNumber = $prefix.'-'.now()->format('Ymd').'-'.
                 str_pad(
                     (string) $sequence->current_number,
                     4,
@@ -183,7 +182,7 @@ class SaleController extends Controller
             }
 
             if ($discount > $subtotal) {
-                throw \Illuminate\Validation\ValidationException::withMessages([
+                throw ValidationException::withMessages([
                     'discount_value' => 'Discount cannot be greater than the subtotal.',
                 ]);
             }
@@ -223,6 +222,12 @@ class SaleController extends Controller
                     'amount' => $quantity * $rate,
                 ]);
             }
+
+            // Drafts are not final sales, so they take no payment and open no credit.
+            if ($sale->status === 'draft') {
+                return $sale;
+            }
+
             // Compare using cents to avoid floating-point rounding issues
             $amountPaid = min((float) $validated['amount_paid'], (float) $sale->grand_total);
 
@@ -325,7 +330,14 @@ class SaleController extends Controller
     {
         $this->authorizeSaleAccess($sale);
 
-        $sale->update(['status' => 'cancelled']);
+        if (! in_array($sale->status, ['draft', 'completed'], true)) {
+            return redirect()->back()->with('error', 'Only draft or completed sales can be cancelled.');
+        }
+
+        DB::transaction(function () use ($sale) {
+            $sale->update(['status' => 'cancelled']);
+            $sale->paymentPlan?->cancelIfActive();
+        });
 
         $this->logActivity(
             'sale_cancelled',
@@ -339,7 +351,14 @@ class SaleController extends Controller
     {
         $this->authorizeSaleAccess($sale);
 
-        $sale->update(['status' => 'refunded']);
+        if ($sale->status !== 'completed') {
+            return redirect()->back()->with('error', 'Only completed sales can be refunded.');
+        }
+
+        DB::transaction(function () use ($sale) {
+            $sale->update(['status' => 'refunded']);
+            $sale->paymentPlan?->cancelIfActive();
+        });
 
         $this->logActivity(
             'sale_refunded',
@@ -357,6 +376,7 @@ class SaleController extends Controller
             abort(404);
         }
     }
+
     public function bulkDelete(Request $request)
     {
         $user = Auth::user();
@@ -366,7 +386,8 @@ class SaleController extends Controller
             'sale_ids.*' => ['integer'],
         ]);
 
-        $sales = Sale::where('shop_id', $user->shop_id)
+        $sales = Sale::with('paymentPlan')
+            ->where('shop_id', $user->shop_id)
             ->whereIn('id', $validated['sale_ids'])
             ->get();
 
@@ -377,12 +398,18 @@ class SaleController extends Controller
             );
         }
 
-        $sales->each->delete();
+        DB::transaction(function () use ($sales) {
+            foreach ($sales as $sale) {
+                $sale->paymentPlan?->cancelIfActive();
+                $sale->delete();
+            }
+        });
 
         return redirect()
             ->route('sales.index')
             ->with('success', 'Selected sales deleted successfully.');
     }
+
     protected function logActivity(
         string $action,
         string $description,

@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AdminActivityLog;
 use App\Models\Shop;
 use App\Models\Subscription;
-use App\Models\AdminActivityLog;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -18,9 +19,8 @@ class DashboardController extends Controller
 
             'active_subscriptions' => Subscription::where('status', 'active')->count(),
 
-            'monthly_revenue' => Subscription::where('status', 'active')
-                ->where('billing_cycle', 'monthly')
-                ->sum('amount'),
+            'monthly_revenue' => round((float) Subscription::where('status', 'active')
+                ->sum(DB::raw("CASE billing_cycle WHEN 'quarterly' THEN amount / 3 WHEN 'yearly' THEN amount / 12 ELSE amount END")), 2),
         ];
 
         $recentActivities = AdminActivityLog::with('adminUser', 'shop')

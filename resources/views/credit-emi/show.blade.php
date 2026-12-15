@@ -270,7 +270,7 @@
                                 </td>
                                 <td class="px-5 py-4">
 
-                                    @if ($remaining > 0)
+                                    @if ($remaining > 0 && $paymentPlan->isActive())
                                         <form method="POST" action="{{ route('credit-emi.payment', $paymentPlan) }}"
                                             class="flex items-center gap-2">
 

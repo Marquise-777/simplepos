@@ -103,9 +103,7 @@
                                 @php
                                     $customer = $plan->sale->customer;
 
-                                    $paid = $plan->sale->payments->sum('amount');
-
-                                    $remaining = max(0, (float) $plan->total_payable - (float) $paid);
+                                    $remaining = $plan->outstandingAmount();
                                 @endphp
 
                                 <tr onclick="window.location='{{ route('credit-emi.show', $plan) }}'"

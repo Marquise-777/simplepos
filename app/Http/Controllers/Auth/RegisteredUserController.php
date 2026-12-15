@@ -11,12 +11,12 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\DB;
 
 class RegisteredUserController extends Controller
 {
@@ -37,7 +37,7 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
@@ -52,8 +52,8 @@ class RegisteredUserController extends Controller
             ]);
 
             $shop = Shop::create([
-                'name' => $user->name . "'s Shop",
-                'slug' => Str::slug($user->name) . '-' . Str::random(5),
+                'name' => $user->name."'s Shop",
+                'slug' => Str::slug($user->name).'-'.Str::random(5),
                 'phone' => '0000000000',
                 'owner_name' => $user->name,
                 'email' => $user->email,
@@ -84,10 +84,10 @@ class RegisteredUserController extends Controller
                 'business_name' => $shop->name,
                 'phone' => $shop->phone,
                 'email' => $shop->email,
-                'invoice_prefix' => 'INV-' . strtoupper(Str::random(3)),
+                'invoice_prefix' => 'INV-'.strtoupper(Str::random(3)),
                 'date_format' => 'd-m-Y',
                 'invoice_template' => 'classic',
-                'gst' => 'Null',
+                'gst' => null,
                 'paper_size' => 'a4',
 
                 'currency' => 'INR',

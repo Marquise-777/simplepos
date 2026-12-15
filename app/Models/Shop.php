@@ -2,15 +2,18 @@
 
 namespace App\Models;
 
+use App\Models\Traits\HasUuid;
+use Database\Factories\ShopFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use App\Models\Traits\HasUuid;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Shop extends Model
 {
-    use SoftDeletes, HasUuid;
+    /** @use HasFactory<ShopFactory> */
+    use HasFactory, HasUuid, SoftDeletes;
 
     protected $fillable = [
         'uuid',
@@ -27,6 +30,13 @@ class Shop extends Model
         'status',
         'is_setup_complete',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_setup_complete' => 'boolean',
+        ];
+    }
 
     /*
     |--------------------------------------------------------------------------

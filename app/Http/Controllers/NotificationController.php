@@ -36,7 +36,7 @@ class NotificationController extends Controller
             ->get()
             ->map(function ($notification) {
                 return [
-                    'id' => 'activity-' . $notification->id,
+                    'id' => 'activity-'.$notification->id,
                     'title' => $this->formatTitle($notification->action),
                     'message' => $notification->description,
                     'time' => $notification->created_at
@@ -57,6 +57,7 @@ class NotificationController extends Controller
         $installments = PaymentInstallment::with([
             'paymentPlan.sale.customer',
         ])
+            ->whereHas('paymentPlan', fn ($query) => $query->where('status', 'active'))
             ->whereHas('paymentPlan.sale', function ($query) use ($shopId) {
                 $query->where('shop_id', $shopId);
             })
@@ -93,13 +94,13 @@ class NotificationController extends Controller
                     $days = $dueDate->diffInDays($today);
 
                     return [
-                        'id' => 'credit-overdue-' . $installment->id,
+                        'id' => 'credit-overdue-'.$installment->id,
                         'type' => 'credit',
                         'installment_id' => $installment->id,
                         'title' => 'Credit payment overdue',
-                        'message' => "{$customerName} has ₹" .
-                            number_format($remaining, 2) .
-                            " overdue.",
+                        'message' => "{$customerName} has ₹".
+                            number_format($remaining, 2).
+                            ' overdue.',
                         'time' => $days === 1
                             ? '1 day overdue'
                             : "{$days} days overdue",
@@ -112,13 +113,13 @@ class NotificationController extends Controller
                 if ($dueDate->isToday()) {
 
                     return [
-                        'id' => 'credit-due-' . $installment->id,
+                        'id' => 'credit-due-'.$installment->id,
                         'type' => 'credit',
                         'installment_id' => $installment->id,
                         'title' => 'Credit payment due today',
-                        'message' => "{$customerName} has ₹" .
-                            number_format($remaining, 2) .
-                            " due today.",
+                        'message' => "{$customerName} has ₹".
+                            number_format($remaining, 2).
+                            ' due today.',
                         'time' => 'Due today',
                         'unread' => $unread,
                         'priority' => 2,
@@ -129,13 +130,13 @@ class NotificationController extends Controller
                 $days = $today->diffInDays($dueDate);
 
                 return [
-                    'id' => 'credit-soon-' . $installment->id,
+                    'id' => 'credit-soon-'.$installment->id,
                     'type' => 'credit',
                     'installment_id' => $installment->id,
                     'title' => 'Credit payment due soon',
-                    'message' => "{$customerName} has ₹" .
-                        number_format($remaining, 2) .
-                        " due.",
+                    'message' => "{$customerName} has ₹".
+                        number_format($remaining, 2).
+                        ' due.',
                     'time' => $days === 1
                         ? 'Due tomorrow'
                         : "Due in {$days} days",

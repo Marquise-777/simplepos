@@ -10,9 +10,6 @@ return new class extends Migration
     {
         Schema::table('subscriptions', function (Blueprint $table) {
 
-
-
-
             $table->timestamp('paid_at')
                 ->nullable()
                 ->after('payment_reference');
@@ -27,8 +24,6 @@ return new class extends Migration
     {
         Schema::table('subscriptions', function (Blueprint $table) {
             $table->dropColumn([
-                'payment_method',
-                'payment_reference',
                 'paid_at',
                 'admin_note',
             ]);

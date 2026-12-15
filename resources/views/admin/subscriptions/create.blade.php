@@ -92,13 +92,13 @@
                         <select name="plan_name" required
                             class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm">
                             <option value="">Select plan</option>
-                            <option value="basic" @selected(old('plan') === 'basic')>
+                            <option value="basic" @selected(old('plan_name') === 'basic')>
                                 Basic
                             </option>
-                            <option value="standard" @selected(old('plan') === 'standard')>
+                            <option value="standard" @selected(old('plan_name') === 'standard')>
                                 Standard
                             </option>
-                            <option value="premium" @selected(old('plan') === 'premium')>
+                            <option value="premium" @selected(old('plan_name') === 'premium')>
                                 Premium
                             </option>
                         </select>

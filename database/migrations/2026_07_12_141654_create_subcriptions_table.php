@@ -18,7 +18,7 @@ return new class extends Migration
                 ->cascadeOnDelete();
             $table->string('plan_name', 100);
             $table->decimal('amount', 12, 2);
-            $table->enum('billing_cycle', ['monthly', 'quarterly', 'yearly'])->default;
+            $table->enum('billing_cycle', ['monthly', 'quarterly', 'yearly']);
             $table->date('starts_at');
             $table->date('expires_at');
             $table->string('payment_reference', 255)->nullable();
@@ -32,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('subcriptions');
+        Schema::dropIfExists('subscriptions');
     }
 };

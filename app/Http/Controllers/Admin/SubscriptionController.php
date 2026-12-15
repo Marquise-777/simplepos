@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Shop;
 use App\Models\Subscription;
 use App\Support\AdminActivity;
 use Illuminate\Http\Request;
@@ -27,7 +28,7 @@ class SubscriptionController extends Controller
         }
 
         if ($request->filled('plan')) {
-            $query->where('plan', $request->plan);
+            $query->where('plan_name', $request->plan);
         }
 
         $subscriptions = $query
@@ -37,12 +38,14 @@ class SubscriptionController extends Controller
 
         return view('admin.subscriptions.index', compact('subscriptions'));
     }
+
     public function create()
     {
-        $shops = \App\Models\Shop::orderBy('name')->get();
+        $shops = Shop::orderBy('name')->get();
 
         return view('admin.subscriptions.create', compact('shops'));
     }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -110,7 +113,7 @@ class SubscriptionController extends Controller
 
         AdminActivity::log(
             'subscription.activated',
-            "Activated {$subscription->plan} subscription for {$subscription->shop->name}.",
+            "Activated {$subscription->plan_name} subscription for {$subscription->shop->name}.",
             $subscription->shop_id
         );
 

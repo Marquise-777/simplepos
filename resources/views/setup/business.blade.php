@@ -129,35 +129,50 @@
                             <!-- Owner -->
                             <div>
                                 <label for="owner_name" class="mb-2 block text-sm font-semibold text-slate-700">
-                                    Owner Name
+                                    Owner Name *
                                 </label>
 
                                 <input type="text" id="owner_name" name="owner_name"
                                     value="{{ old('owner_name', auth()->user()->shop->owner_name ?? auth()->user()->name) }}"
-                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500">
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                    required>
+
+                                @error('owner_name')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
                             </div>
 
                             <!-- Phone -->
                             <div>
                                 <label for="phone" class="mb-2 block text-sm font-semibold text-slate-700">
-                                    Phone Number
+                                    Phone Number *
                                 </label>
 
                                 <input type="text" id="phone" name="phone"
                                     value="{{ old('phone', auth()->user()->shop->phone ?? '') }}"
                                     placeholder="+91 XXXXX XXXXX"
-                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500">
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                    required>
+
+                                @error('phone')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
                             </div>
 
                             <!-- Email -->
                             <div>
                                 <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">
-                                    Business Email
+                                    Business Email *
                                 </label>
 
                                 <input type="email" id="email" name="email"
                                     value="{{ old('email', auth()->user()->shop->email ?? auth()->user()->email) }}"
-                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500">
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                    required>
+
+                                @error('email')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
                             </div>
 
                             <!-- GST -->
@@ -166,18 +181,23 @@
                                     GST Number
                                 </label>
 
-                                <input type="text" id="gst" name="gst" value="{{ old('gst') }}"
+                                <input type="text" id="gst" name="gst"
+                                    value="{{ old('gst', auth()->user()->shop->settings?->gst) }}"
                                     placeholder="Optional"
                                     class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500">
+
+                                @error('gst')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
                             </div>
 
                             <!-- Address -->
                             <div class="lg:col-span-2">
                                 <label for="address" class="mb-2 block text-sm font-semibold text-slate-700">
-                                    Business Address
+                                    Business Address *
                                 </label>
 
-                                <textarea id="address" name="address" rows="4"
+                                <textarea id="address" name="address" rows="4" required
                                     class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500">{{ old('address', auth()->user()->shop->address ?? '') }}</textarea>
 
                                 @error('address')
@@ -188,34 +208,49 @@
                             <!-- City -->
                             <div>
                                 <label for="city" class="mb-2 block text-sm font-semibold text-slate-700">
-                                    City
+                                    City *
                                 </label>
 
                                 <input type="text" id="city" name="city"
                                     value="{{ old('city', auth()->user()->shop->city ?? '') }}"
-                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500">
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                    required>
+
+                                @error('city')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
                             </div>
 
                             <!-- State -->
                             <div>
                                 <label for="state" class="mb-2 block text-sm font-semibold text-slate-700">
-                                    State
+                                    State *
                                 </label>
 
                                 <input type="text" id="state" name="state"
                                     value="{{ old('state', auth()->user()->shop->state ?? '') }}"
-                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500">
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                    required>
+
+                                @error('state')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
                             </div>
 
                             <!-- Country -->
                             <div class="lg:col-span-2">
                                 <label for="country" class="mb-2 block text-sm font-semibold text-slate-700">
-                                    Country
+                                    Country *
                                 </label>
 
                                 <input type="text" id="country" name="country"
                                     value="{{ old('country', auth()->user()->shop->country ?? 'India') }}"
-                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500">
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                    required>
+
+                                @error('country')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
                             </div>
 
                         </div>
